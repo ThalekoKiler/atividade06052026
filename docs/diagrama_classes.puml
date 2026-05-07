@@ -1,0 +1,55 @@
+@startuml classes
+skinparam ClassAttributeIconSize 0 
+package "Domínio Cinema" {
+
+    class Cinema {
+        - id: int
+        - nome: String
+        - cidade: String
+        - estado: String
+        - enderecoCompleto: String
+        --
+        + calcularPublicoTotal(): int
+    }
+
+    class Sala {
+        - id: int
+        - numero: int
+        - capacidade: int
+        --
+        + avaliacaoSala(): int 
+    }
+
+    class Filme {
+        - id: int
+        - titulo: String
+        - duracaoMinutos: int 
+        - genero: String
+        - diretor: String
+        - elenco: String
+        - classificacaoEtaria: String
+        --
+        + avaliacaoFilme(): int
+    }
+
+    class Sessao {
+        - id: int 
+        - horarioInicio: DateTime
+        - publicoRegistrado: int
+        - valorIngresso: float
+        --
+        + calcularOcupacao(): float
+        + verificarConflito(Sessao): boolean 
+    }
+
+    ' Relacionamentos
+    Cinema "1" *-- "1..*" Sala: possui >
+    Sala "1" -- "0..*" Sessao: sedia > 
+    Filme "1" -- "0..*" Sessao: é exibido em >
+}
+
+note right of Sessao
+  RN02: Intervalo obrigatório
+  de 20 min entre sessões
+end note
+@enduml

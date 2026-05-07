@@ -1,0 +1,29 @@
+@startuml atividades
+title Fluxo de Agendamento de Sessão
+
+|Funcionario|
+start
+:Informar Filme, Sala e Horário;
+
+|Sistema (Controller/Service)|
+:Validar disponibilidade da Sala;
+if (Possui conflito de horário?) then (sim)
+    |Funcionario|
+    :Exibir Erro: "Sala Ocupada";
+    detach
+else (não)
+    |Sistema (Controller/Service)|
+    :Verificar intervalo de 20 min;
+    if (Intervalo insuficiente?) then (sim)
+        |Funcionario|
+        :Exibir Erro: "Intervalo insuficiente";
+        detach
+    else (não)
+        |Sistema (Repository)|
+        :Salvar Sessão no Banco (SQLite);
+        |Funcionario|
+        :Exibir Confirmação de Sucesso;
+        stop
+    endif
+endif
+@enduml

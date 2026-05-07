@@ -1,0 +1,38 @@
+@startuml usecases
+left to right direction
+
+actor "Espectador" as Esp
+actor "Funcionário" as Fun
+actor "Administrador" as Admin
+
+' Herança: O Admin também pode fazer tudo que o funcionário faz
+Admin -up-|> Fun
+
+rectangle "Sistema de Gestão de Cinema"{
+    ' Casos de Uso do Espectador
+    Esp -- (Consultar Filmes e Sessões)
+    Esp -- (Ver Detalhes do Elenco/Gênero)
+
+    ' Casos de Uso do Funcionário
+    (Registrar Venda / Público) as (RegVenda)
+    (Consultar Disponibilidade de Sala) as (ConsSala)
+
+    Fun -- (RegVenda)
+    Fun -- (ConsSala)
+    Fun -- (Consultar Filmes e Sessões)
+
+    ' Casos de Uso do Administrador
+    (Gerenciar Filmes no Catálogo) as (GerFilme)
+    (Configurar Grade de Sessões) as (GerSessao)
+    (Gerar Relatórios de Público e Faturamento) as (Relat)
+    (Gerenciar Unidades de Cinema) as (GerCinema)
+
+    Admin -- (GerFilme)
+    Admin -- (GerSessao)
+    Admin -- (Relat)
+    Admin -- (GerCinema)
+
+    ' Inclusões & Regras
+    (GerSessao) ..> (ConsSala) : <<include>>
+}
+@enduml

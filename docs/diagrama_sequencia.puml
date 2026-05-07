@@ -1,0 +1,21 @@
+@startuml sequencia
+skinparam style strictuml
+
+actor Atendente
+participant "SessaoView" as V
+participant "SessaoController" as C
+participant "SessaoService" as S
+participant "SessaoRepository" as R
+database "SQLite" as DB
+
+Atendente -> V: Digita dados da sessão
+V -> C: processar_agendamento(id_f, id_s, horario)
+C -> S: criar_sessao(id_f, id_s, horario)
+S -> R: salvar(sessao_obj)
+R -> DB: INSERT INTO...
+DB --> R: confirmation
+R --> S: return success
+S --> C: return "Sessão criada"
+C --> V: return "Sucesso", "Sessão criada"
+V -> Atendente: Exibe Mensagem na tela
+@enduml 
